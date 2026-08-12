@@ -29,7 +29,7 @@ pipeline {
             steps {
                 withCredentials([
                     usernamePassword(
-                        credentialsId: 'contact-api-creds',
+                        credentialsId: 'contact-api-login',
                         usernameVariable: 'API_EMAIL',
                         passwordVariable: 'API_PASSWORD'
                     )
@@ -42,7 +42,9 @@ pipeline {
 
     post {
         always {
-            archiveArtifacts artifacts: 'playwright-report/**', allowEmptyArchive: true
+            archiveArtifacts artifacts: 'playwright-report/**',
+                             allowEmptyArchive: true
+
             publishHTML(target: [
                 reportDir: 'playwright-report',
                 reportFiles: 'index.html',
